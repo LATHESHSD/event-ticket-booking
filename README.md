@@ -1,15 +1,24 @@
 # Event Ticket Booking System
 
-TDD Kata submission for Incubyte Software Craftsperson Apprenticeship.
+A full-stack Event Ticket Booking System built for the Incubyte Software Craftsperson Apprenticeship assessment.
 
-## Stack
-- Backend: Node.js + TypeScript + Express + Prisma + SQLite
-- Frontend: React (Vite) + Tailwind CSS
-- Auth: JWT
-- Testing: Jest + Supertest
+## Tech Stack
+- **Backend:** Node.js, TypeScript, Express, Prisma (v7), SQLite
+- **Frontend:** React (Vite), TypeScript, Tailwind CSS, React Router, Axios
+- **Testing:** Jest, Supertest
+- **Authentication:** JWT (JSON Web Tokens)
 
-## Status
-🚧 In progress — will be completed before submission deadline.
+## Features
+- **Authentication:** Users can register and log in. Passwords are hashed using bcrypt.
+- **Role-Based Access:** Users are either `USER` or `ADMIN`.
+- **Event Management:** Admins can create, update, delete events, and add seats.
+- **Search & Filtering:** Users can search for events by name, venue, category, and price.
+- **Booking:** Users can book tickets (with real-time seat decreasing).
+- **Cancellations:** Users can cancel bookings before the event starts, returning seats to the pool.
 
-## Setup
-Instructions will be added once the project is built.
+## How to Run Locally
+
+### 1. Clone the repository
+```bash
+git clone https://github.com/YOUR-USERNAME/event-ticket-booking.git
+cd event-ticket-booking

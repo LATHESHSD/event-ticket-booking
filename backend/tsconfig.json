@@ -11,5 +11,5 @@
     "types": ["node", "jest"],
     "verbatimModuleSyntax": false
   },
-  "include": ["src/**/*", "tests/**/*"]
+  "include": ["src/**/*", "tests/**/*", "makeAdmin.ts"]
 }
