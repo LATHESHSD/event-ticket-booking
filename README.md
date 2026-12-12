@@ -16,6 +16,10 @@ A full-stack Event Ticket Booking System built for the Incubyte Software Craftsp
 - **Booking:** Users can book tickets (with real-time seat decreasing).
 - **Cancellations:** Users can cancel bookings before the event starts, returning seats to the pool.
 
+## Screenshots
+![Login](./screenshots/login.png)
+![Dashboard](./screenshots/dashboard.png)
+![My Bookings](./screenshots/bookings.png)
 ## How to Run Locally
 
 ### 1. Clone the repository
