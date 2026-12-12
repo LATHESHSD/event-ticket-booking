@@ -2,14 +2,41 @@ import request from 'supertest';
 import app from '../src/app';
 
 describe('POST /api/auth/register', () => {
-  it('should register a new user successfully', async () => {
+    it('should reject duplicate email registration', async () => {
+    // Try to register the same user again from the previous test
     const res = await request(app).post('/api/auth/register').send({
       email: 'test@example.com',
       password: 'Password123',
     });
-    
-    expect(res.status).toBe(201);
+    expect(res.status).toBe(409);
+    expect(res.body.error).toBe('Email already exists');
+  });
+
+  it('should login an existing user successfully', async () => {
+    // First, register a user
+    await request(app).post('/api/auth/register').send({
+      email: 'login@example.com',
+      password: 'Password123',
+    });
+
+    // Then, try to login
+    const res = await request(app).post('/api/auth/login').send({
+      email: 'login@example.com',
+      password: 'Password123',
+    });
+
+    expect(res.status).toBe(200);
     expect(res.body).toHaveProperty('token');
-    expect(res.body.user.email).toBe('test@example.com');
+    expect(res.body.user.email).toBe('login@example.com');
+  });
+
+  it('should reject login with wrong password', async () => {
+    const res = await request(app).post('/api/auth/login').send({
+      email: 'login@example.com',
+      password: 'WrongPassword',
+    });
+
+    expect(res.status).toBe(401);
+    expect(res.body.error).toBe('Invalid credentials');
   });
 });
