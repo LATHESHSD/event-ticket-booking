@@ -39,3 +39,37 @@ export const registerUser = async (email: string, password: string) => {
     },
   };
 };
+export const loginUser = async (email: string, password: string) => {
+  // 1. Find user by email
+  const user = await prisma.user.findUnique({
+    where: { email },
+  });
+
+  if (!user) {
+    throw new Error('INVALID_CREDENTIALS');
+  }
+
+  // 2. Compare password
+  const isValidPassword = await bcrypt.compare(password, user.password);
+
+  if (!isValidPassword) {
+    throw new Error('INVALID_CREDENTIALS');
+  }
+
+  // 3. Generate JWT
+  const token = jwt.sign(
+    { userId: user.id, role: user.role },
+    JWT_SECRET,
+    { expiresIn: '24h' }
+  );
+
+  // 4. Return user and token
+  return {
+    token,
+    user: {
+      id: user.id,
+      email: user.email,
+      role: user.role,
+    },
+  };
+};

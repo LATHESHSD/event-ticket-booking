@@ -32,4 +32,31 @@ router.post('/register', async (req: Request, res: Response) => {
   }
 });
 
+const loginSchema = z.object({
+  email: z.string().email(),
+  password: z.string(),
+});
+
+router.post('/login', async (req: Request, res: Response) => {
+  try {
+    const validatedData = loginSchema.parse(req.body);
+    
+    const result = await authService.loginUser(
+      validatedData.email, 
+      validatedData.password
+    );
+    
+    res.status(200).json(result);
+  } catch (error: any) {
+    if (error instanceof z.ZodError) {
+      return res.status(400).json({ error: error.issues[0].message });
+    }
+    if (error.message === 'INVALID_CREDENTIALS') {
+      return res.status(401).json({ error: 'Invalid credentials' });
+    }
+    
+    res.status(500).json({ error: 'Internal server error' });
+  }
+});
+
 export default router;
