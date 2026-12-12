@@ -6,8 +6,6 @@ import { PrismaBetterSqlite3 } from '@prisma/adapter-better-sqlite3';
 import 'dotenv/config';
 
 const JWT_SECRET = process.env.JWT_SECRET || 'super-secret-key-for-dev';
-const userToken = jwt.sign({ userId: 'user-id', role: 'USER' }, JWT_SECRET);
-const adminToken = jwt.sign({ userId: 'admin-id', role: 'ADMIN' }, JWT_SECRET);
 
 const adapter = new PrismaBetterSqlite3({ url: process.env.DATABASE_URL! });
 const prisma = new PrismaClient({ adapter });
@@ -15,13 +13,28 @@ const prisma = new PrismaClient({ adapter });
 describe('Bookings API', () => {
   let eventId: string;
   let bookingId: string;
+  let userToken: string;
+  let adminToken: string;
 
   beforeEach(async () => {
-    // Clean DB
+    // 1. Clean DB
     await prisma.booking.deleteMany();
     await prisma.event.deleteMany();
+    await prisma.user.deleteMany(); // Need to clear users too
 
-    // Create a base event
+    // 2. Create actual users in the DB
+    const adminUser = await prisma.user.create({
+      data: { email: 'admin@test.com', password: 'password', role: 'ADMIN' }
+    });
+    const normalUser = await prisma.user.create({
+      data: { email: 'user@test.com', password: 'password', role: 'USER' }
+    });
+
+    // 3. Generate tokens with REAL user IDs
+    adminToken = jwt.sign({ userId: adminUser.id, role: 'ADMIN' }, JWT_SECRET);
+    userToken = jwt.sign({ userId: normalUser.id, role: 'USER' }, JWT_SECRET);
+
+    // 4. Create a base event
     const res = await request(app)
       .post('/api/events')
       .set('Authorization', `Bearer ${adminToken}`)
